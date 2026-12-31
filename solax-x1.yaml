@@ -322,27 +322,58 @@ text_sensor:
     modbus_controller_id: solax
     name: "${prefix} Fault"
     entity_category: diagnostic
-    # Inverter_FaultMessage: 0x427 = low word, 0x428 = high word. Bit names
-    # from the SolaX X1-BOOST Modbus-RTU protocol V1.0.
+    # Inverter_FaultMessage: 0x427 = low word, 0x428 = high word. The bits
+    # are listed in docs/registers.md with their names from the SolaX protocol document.
     address: 0x427
     register_type: read
     raw_encode: HEXBYTES
     response_size: 4
     lambda: |-
-      static const char *const NAMES[32] = {
-          "TzProtect", "MainsLost", "GridVolt", "GridFreq", "PLLLost", "BusVolt", "ExportHardLimit", "Inv_OCP",
-          "Dci_OCP", "ResidualCurrent", "PvVolt", "Ac10Mins_Voltage", "Isolation", "TemperatureOver", nullptr, "Earth",
-          "SpiComms", "SciComms", nullptr, "InputConfig", "Eeprom", "Relay", "SampleConsistence", "ResidualCurrent_Device",
-          "GeneralHardLimit", nullptr, nullptr, nullptr, nullptr, "DCI_Device", "Other_Device", nullptr};
-      uint32_t bits = (uint32_t) modbus::helpers::word_from_hex_str(x, 2) << 16 | modbus::helpers::word_from_hex_str(x, 0);
-      if (bits == 0)
+      static constexpr const char *const NAMES[32] = {
+          "TZ Protect Fault (Over Current)",           // 0
+          "Grid Lost Fault",                           // 1
+          "Grid Voltage Fault",                        // 2
+          "Grid Frequency Fault",                      // 3
+          "PLL Lost Fault",                            // 4
+          "Bus Voltage Fault",                         // 5
+          "Export Hard Limit Fault",                   // 6
+          "Inverter Over Current Protection Fault",    // 7
+          "DCI Over Current Protection Fault",         // 8
+          "Residual Current Fault",                    // 9
+          "PV Voltage Fault",                          // 10
+          "AC voltage out of range since 10 minutes",  // 11
+          "Isolation Fault",                           // 12
+          "Over Temperature Fault",                    // 13
+          "Reserved (Bit 14)",                         // 14
+          "Earth Fault",                               // 15
+          "SPI Communication Fault",                   // 16
+          "SCI Communication Fault",                   // 17
+          "Reserved (Bit 18)",                         // 18
+          "Input Configuration Fault",                 // 19
+          "EEPROM Fault",                              // 20
+          "Relay Fault",                               // 21
+          "Sample Consistence Fault",                  // 22
+          "Residual Current Device Fault",             // 23
+          "General Hard Limit Fault",                  // 24
+          "Reserved (Bit 25)",                         // 25
+          "Reserved (Bit 26)",                         // 26
+          "Reserved (Bit 27)",                         // 27
+          "Reserved (Bit 28)",                         // 28
+          "DCI Device Fault",                          // 29
+          "Other Device Fault",                        // 30
+          "Reserved (Bit 31)",                         // 31
+      };
+      uint16_t low_word = modbus::helpers::word_from_hex_str(x, 0);
+      uint16_t high_word = modbus::helpers::word_from_hex_str(x, 2);
+      uint32_t bitmask = ((uint32_t) high_word << 16) | low_word;
+      if (bitmask == 0)
         return std::string("None");
       std::string out;
       for (uint8_t i = 0; i < 32; i++) {
-        if (!(bits & (1UL << i)))
-          continue;
-        if (!out.empty())
-          out += ", ";
-        out += NAMES[i] != nullptr ? std::string(NAMES[i]) : "Bit" + std::to_string(i);
+        if (bitmask & (1UL << i)) {
+          if (!out.empty())
+            out += ", ";
+          out += NAMES[i];
+        }
       }
       return out;

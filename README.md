@@ -29,7 +29,7 @@ an October morning:
 | Grid Voltage, Grid Frequency, Output Current | 235.6 V, 50.03 Hz | |
 | Temperature | 37 °C | Inside the inverter. |
 | Run Mode | Normal | Waiting, Checking, Normal, Fault, or Offline at night. |
-| Fault | None | Names any fault the inverter reports, like `GridVolt`. |
+| Fault | None | Names any fault the inverter reports, like `Grid Voltage Fault`. |
 
 ## 🛒 What you need
 
