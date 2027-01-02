@@ -1,5 +1,12 @@
 # 📝 Changelog
 
+## Unreleased
+
+### Changed
+
+- The Fault sensor shows descriptive names, like `AC voltage out of range since 10 minutes`
+  instead of `Ac10Mins_Voltage`. Automations that compare the old names need an update.
+
 ## 1.0.0 (2026-10-05)
 
 First release of this repository. It builds on the configuration I wrote in 2022, which

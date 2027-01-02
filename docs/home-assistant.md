@@ -25,8 +25,8 @@ Run Mode shows what the inverter is up to: Waiting and Checking in the morning, 
 while it's producing, Fault when something is wrong, and Offline at night when it has
 switched itself off.
 
-Fault shows None, or the name of each fault the inverter reports. `GridVolt`, for
-example, means the grid voltage was out of range, and `Isolation` points to a possible
+Fault shows None, or the name of each fault the inverter reports. `Grid Voltage Fault`, for
+example, means the grid voltage was out of range, and `Isolation Fault` points to a possible
 wiring or moisture problem on the panel side. You'll find it among the device's
 diagnostic entities.
 

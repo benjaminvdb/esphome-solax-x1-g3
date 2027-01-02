@@ -87,8 +87,9 @@ dashboard isn't affected.
 ## 🚨 Faults
 
 Registers `0x427` and `0x428` together hold 32 on/off flags, one for each type of fault.
-The Fault sensor turns the flags that are on into the names from SolaX's document, such
-as `GridVolt, Isolation`, or shows None.
+The Fault sensor turns the flags that are on into readable names, such as
+`Grid Voltage Fault, Isolation Fault`, or shows None. The
+[register reference](registers.md) lists the names SolaX's document uses.
 
 ## 🔒 Security
 
